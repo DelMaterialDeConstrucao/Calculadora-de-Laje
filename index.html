@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de Laje com Isopor e Viga | Del Material de Construção</title>
+  <meta name="description" content="Calcule vigas de laje e placas de isopor para sua obra. Ferramenta da Del Material de Construção para orçamento de laje em Teixeira de Freitas e região." />
+  <meta name="keywords" content="calculadora de laje, laje com isopor, viga de laje, isopor para laje, orçamento de laje, material de construção Teixeira de Freitas, Del Material de Construção" />
+  <meta name="author" content="Del Material de Construção" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#15803d" />
+  <link rel="canonical" href="https://delmaterialdeconstrucao.github.io/" />
+  <link rel="icon" href="favicon.ico" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Calculadora de Laje com Isopor | Del Material de Construção" />
+  <meta property="og:description" content="Calcule a quantidade de vigas e isopores para laje e peça seu orçamento pelo WhatsApp." />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/181015037?v=4&size=512" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Laje com Isopor | Del Material de Construção" />
+  <meta name="twitter:description" content="Ferramenta para calcular vigas e isopor de laje em Teixeira de Freitas e região." />
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/181015037?v=4&size=512" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HardwareStore",
+    "name": "Del Material de Construção",
+    "image": "https://avatars.githubusercontent.com/u/181015037?v=4&size=512",
+    "telephone": "+55 73 99915-6619",
+    "areaServed": "Teixeira de Freitas e região",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Teixeira de Freitas",
+      "addressRegion": "BA",
+      "addressCountry": "BR"
+    },
+    "url": "https://delmaterialdeconstrucao.github.io/",
+    "sameAs": ["https://www.instagram.com/delmaterialtx/"]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --green: #15803d;
+      --green-dark: #166534;
+      --border: #d1d5db;
+      --soft: #ecfdf5;
+      --warn: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .subtitle { color: var(--muted); margin-bottom: 18px; line-height: 1.4; }
+    .grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.05);
+    }
+    label { display: block; font-weight: 700; margin: 12px 0 6px; }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      background: #fff;
+    }
+    .row { display: grid; /*grid-template-columns: 1fr 1fr;*/ gap: 12px; }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--green-dark); }
+    .result {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .box {
+      background: var(--soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .box .num { font-size: 38px; font-weight: 800; color: var(--green-dark); }
+    .box .txt { color: var(--muted); font-weight: 700; }
+    .calc {
+      margin-top: 14px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      line-height: 1.7;
+    }
+    .warn {
+      margin-top: 14px;
+      background: var(--warn);
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 12px;
+      color: #7c2d12;
+      line-height: 1.4;
+    }
+    .visual {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: auto;
+    }
+    .visual svg { display: block; width: 100%; min-width: 420px; height: auto; }
+    .beam { background-color: #9ca3af; border-color: #6b7280; border-width: 1px; fill: #9ca3af; stroke: #6b7280; stroke-width: 1; }
+    .beamBase { stroke: #6b7280; stroke-width: 1; }
+    .eps { background-color: #dbeafe; border-color: #93c5fd; border-width: 1px; fill: #dbeafe; stroke: #93c5fd; stroke-width: 1; }
+    .edge { fill: #e5e7eb; stroke: #9ca3af; stroke-width: 1; }
+    .labelText { fill: #374151; font-size: 12px; font-family: Arial, Helvetica, sans-serif; }
+    .smallText { fill: #6b7280; font-size: 10px; font-family: Arial, Helvetica, sans-serif; }
+    .legend { display: flex; gap: 14px; margin-top: 10px; color: var(--muted); font-size: 14px; flex-wrap: wrap; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+
+    .topbar{
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px 20px;
+      margin-bottom:20px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      box-shadow:0 8px 20px rgba(0,0,0,.05);
+    }
+    .logo{
+      width:72px;
+      height:72px;
+      border-radius:12px;
+      object-fit:cover;
+      flex-shrink:0;
+    }
+    .brand h1{ margin:0; font-size:28px; }
+    .brand p{ margin:4px 0 0; color:var(--muted); }
+    .orcamento-fixo{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      z-index:9999;
+      background:#16a34a;
+      color:#fff;
+      text-decoration:none;
+      padding:16px 22px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:16px;
+      box-shadow:0 8px 25px rgba(0,0,0,.25);
+      transition:.2s;
+    }
+    .orcamento-fixo:hover{ transform:translateY(-2px); background:#15803d; }
+    @media (max-width: 520px) {
+      body { padding: 12px; padding-bottom: 92px; }
+      .topbar{ padding:12px; gap:12px; }
+      .logo{ width:58px; height:58px; }
+      .brand h1{ font-size:22px; }
+      .orcamento-fixo{ left:14px; right:14px; bottom:14px; text-align:center; }
+    }
+    @media (max-width: 760px) {
+      .grid, .result, .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <img
+        src="https://avatars.githubusercontent.com/u/181015037?v=4&size=512"
+        alt="Del Material de Construção"
+        class="logo"
+      />
+      <div class="brand">
+        <h1>Del Material de Construção</h1>
+        <p>Calculadora de Laje com Isopor</p>
+      </div>
+    </header>
+
+    <div class="subtitle">Informe as medidas da laje e descubra rapidamente a quantidade de vigas e isopores necessários para sua obra em Teixeira de Freitas e região.</div>
+
+    <section class="subtitle" aria-label="Informações sobre laje com isopor">
+      Ferramenta para quem procura viga de laje, isopor para laje, laje cortada na medida e orçamento de materiais de construção em Teixeira de Freitas, Bahia.
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <div>
+            <label for="largura">Largura da laje (m)</label>
+            <input id="largura" type="number" step="0.01" value="4" />
+          </div>
+          <div>
+            <label for="comprimento">Comprimento da laje (m)</label>
+            <input id="comprimento" type="number" step="0.01" value="3" />
+          </div>
+        </div>
+
+        <label for="sentido">Sentido das vigas</label>
+        <select id="sentido">
+          <option value="comprimento">Vigas no comprimento da laje</option>
+          <option value="largura">Vigas na largura da laje</option>
+        </select>
+
+        <div class="row">
+          <div>
+            <label for="isopor">Largura do isopor (cm)</label>
+            <input id="isopor" type="number" step="0.1" value="30" />
+          </div>
+          <div>
+            <label for="viga">Largura da viga (cm)</label>
+            <input id="viga" type="number" step="0.1" value="13" />
+          </div>
+        </div>
+
+        <label for="isoporComprimento">Comprimento de cada isopor (m)</label>
+        <input id="isoporComprimento" type="number" step="0.01" value="1" />
+
+        <button onclick="calcular()">Calcular</button>
+      </div>
+
+      <div class="card">
+        <div class="result">
+          <div class="box">
+            <div class="num" id="qtdVigas">-</div>
+            <div class="txt" id="txtVigas">vigas</div>
+          </div>
+          <div class="box">
+            <div class="num" id="qtdIsopor">-</div>
+            <div class="txt">isopores</div>
+          </div>
+        </div>
+
+        <div class="calc" id="detalhes">Preencha as medidas e clique em calcular.</div>
+        <div class="warn" id="aviso" style="display:none"></div>
+        <div class="legend">
+          <span><i class="dot beam"></i> Viga</span>
+          <span><i class="dot eps"></i> Isopor</span>
+        </div>
+        <div class="visual" id="visual"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <a
+    class="orcamento-fixo"
+    href="https://wa.me/5573999156619?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20de%20laje."
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Faça seu orçamento de laje
+  </a>
+
+  <script>
+    const VIGA_TEXTURE = 'viga.png';
+    const ISOPOR_TEXTURE = 'isopor.png';
+    function n(id) {
+      return Number(String(document.getElementById(id).value).replace(',', '.'));
+    }
+
+    function fmt(valor, casas = 2) {
+      return valor.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+    }
+
+    function calcular() {
+      const largura = n('largura');
+      const comprimento = n('comprimento');
+      const sentido = document.getElementById('sentido').value;
+      const isoporCm = n('isopor');
+      const vigaCm = n('viga');
+      const isoporComprimento = n('isoporComprimento');
+
+      const aviso = document.getElementById('aviso');
+      aviso.style.display = 'none';
+      aviso.innerHTML = '';
+
+      if (!largura || !comprimento || !isoporCm || !vigaCm || !isoporComprimento) {
+        aviso.style.display = 'block';
+        aviso.textContent = 'Preencha todas as medidas com valores maiores que zero.';
+        return;
+      }
+
+      const tamanhoViga = sentido === 'comprimento' ? comprimento : largura;
+      const medidaTransversal = sentido === 'comprimento' ? largura : comprimento;
+      const modulo = (isoporCm + vigaCm) / 100;
+
+      const vigasBruto = medidaTransversal / modulo;
+      const qtdVigas = Math.ceil(vigasBruto);
+      const espacosIsopor = Math.max(qtdVigas - 1, 0);
+      const isoporPorEspaco = Math.ceil(tamanhoViga / isoporComprimento);
+      const qtdIsopor = espacosIsopor * isoporPorEspaco;
+
+      document.getElementById('qtdVigas').textContent = qtdVigas;
+      document.getElementById('txtVigas').textContent = `vigas de ${fmt(tamanhoViga)} m`;
+      document.getElementById('qtdIsopor').textContent = qtdIsopor;
+
+      document.getElementById('detalhes').innerHTML = `
+        <strong>Medida atravessada pelas vigas:</strong> ${fmt(medidaTransversal)} m<br>
+        <strong>Comprimento de cada viga:</strong> ${fmt(tamanhoViga)} m<br>
+        <strong>Módulo:</strong> ${fmt(isoporCm / 100)} m de isopor + ${fmt(vigaCm / 100)} m de viga = <strong>${fmt(modulo)} m</strong><br>
+        <strong>Vigas:</strong> ${fmt(medidaTransversal)} ÷ ${fmt(modulo)} = ${fmt(vigasBruto)} → <strong>${qtdVigas}</strong><br>
+        <strong>Espaços de isopor:</strong> ${qtdVigas} vigas - 1 = <strong>${espacosIsopor}</strong><br>
+        <strong>Isopor por espaço:</strong> ${fmt(tamanhoViga)} ÷ ${fmt(isoporComprimento)} = ${fmt(tamanhoViga / isoporComprimento)} → <strong>${isoporPorEspaco}</strong><br>
+        <strong>Total de isopor:</strong> ${espacosIsopor} x ${isoporPorEspaco} = <strong>${qtdIsopor}</strong>
+      `;
+
+      desenhar(qtdVigas, espacosIsopor, medidaTransversal, tamanhoViga, isoporCm, vigaCm, isoporComprimento);
+    }
+
+    function desenhar(qtdVigas, espacosIsopor, medidaTransversal, tamanhoViga, isoporCm, vigaCm, isoporComprimento) {
+      const visual = document.getElementById('visual');
+      visual.innerHTML = '';
+
+      const isoporM = isoporCm / 100;
+      const vigaM = vigaCm / 100;
+      const totalUsado = (qtdVigas * vigaM) + (espacosIsopor * isoporM);
+
+      const pad = 44;
+      const maxW = 760;
+      const maxH = 360;
+      const escalaX = maxW / Math.max(totalUsado, medidaTransversal, 1);
+      const escalaY = maxH / Math.max(tamanhoViga, 1);
+      const escala = Math.min(escalaX, escalaY);
+
+      const slabW = Math.max(360, Math.round(totalUsado * escala));
+      const slabH = Math.max(180, Math.round(tamanhoViga * escala));
+      const svgW = slabW + pad * 2;
+      const svgH = slabH + pad * 2 + 46;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const xlink = 'http://www.w3.org/1999/xlink';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${svgW} ${svgH}`);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'Visualização simplificada da laje com vigas e placas de isopor de 1 metro por 30 centímetros');
+
+      function desenharVigaTexturizada(x, y, largura, altura) {
+        // Fundo/base da viga, caso a imagem demore ou não carregue.
+        const base = rect(x, y, largura, altura, 'beamBase', 2);
+
+        const clipId = `clipViga${Math.round(x)}_${Math.round(y)}_${Math.round(largura)}_${Math.round(altura)}`;
+        const defs = document.createElementNS(ns, 'defs');
+        const clip = document.createElementNS(ns, 'clipPath');
+        clip.setAttribute('id', clipId);
+
+        const clipRect = document.createElementNS(ns, 'rect');
+        clipRect.setAttribute('x', x);
+        clipRect.setAttribute('y', y);
+        clipRect.setAttribute('width', largura);
+        clipRect.setAttribute('height', altura);
+        clipRect.setAttribute('rx', 2);
+        clip.appendChild(clipRect);
+        defs.appendChild(clip);
+        svg.appendChild(defs);
+
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('clip-path', `url(#${clipId})`);
+        svg.appendChild(g);
+
+        // viga.png tem proporção 43x100.
+        // A imagem ocupa a largura da viga e repete apenas no comprimento.
+        const imgW = largura;
+        const imgH = Math.max(24, imgW * (100 / 43));
+        const imgX = x + (largura - imgW) / 2;
+
+        for (let yy = y; yy < y + altura; yy += imgH) {
+          const img = document.createElementNS(ns, 'image');
+          img.setAttribute('href', VIGA_TEXTURE);
+          img.setAttributeNS(xlink, 'href', VIGA_TEXTURE);
+          img.setAttribute('x', imgX);
+          img.setAttribute('y', yy);
+          img.setAttribute('width', imgW);
+          img.setAttribute('height', imgH);
+          img.setAttribute('preserveAspectRatio', 'none');
+          g.appendChild(img);
+        }
+
+        return base;
+      }
+
+
+      function desenharIsoporTexturizado(x, y, largura, altura) {
+        // Base/fallback caso isopor.png não carregue.
+        const base = rect(x, y, largura, altura, 'eps', 2);
+
+        const clipId = `clipIsopor${Math.round(x)}_${Math.round(y)}_${Math.round(largura)}_${Math.round(altura)}`;
+        const defs = document.createElementNS(ns, 'defs');
+        const clip = document.createElementNS(ns, 'clipPath');
+        clip.setAttribute('id', clipId);
+
+        const clipRect = document.createElementNS(ns, 'rect');
+        clipRect.setAttribute('x', x);
+        clipRect.setAttribute('y', y);
+        clipRect.setAttribute('width', largura);
+        clipRect.setAttribute('height', altura);
+        clipRect.setAttribute('rx', 2);
+        clip.appendChild(clipRect);
+        defs.appendChild(clip);
+        svg.appendChild(defs);
+
+        const g = document.createElementNS(ns, 'g');
+        g.setAttribute('clip-path', `url(#${clipId})`);
+        svg.appendChild(g);
+
+        // isopor.png tem proporção 300x1000 e representa uma placa de 30cm x 1m.
+        const img = document.createElementNS(ns, 'image');
+        img.setAttribute('href', ISOPOR_TEXTURE);
+        img.setAttributeNS(xlink, 'href', ISOPOR_TEXTURE);
+        img.setAttribute('x', x);
+        img.setAttribute('y', y);
+        img.setAttribute('width', largura);
+        img.setAttribute('height', altura);
+        img.setAttribute('preserveAspectRatio', 'none');
+        g.appendChild(img);
+
+        const borda = document.createElementNS(ns, 'rect');
+        borda.setAttribute('x', x);
+        borda.setAttribute('y', y);
+        borda.setAttribute('width', Math.max(largura, 1));
+        borda.setAttribute('height', Math.max(altura, 1));
+        borda.setAttribute('rx', 2);
+        borda.setAttribute('fill', 'none');
+        borda.setAttribute('stroke', '#93c5fd');
+        borda.setAttribute('stroke-width', '1');
+        svg.appendChild(borda);
+
+        return base;
+      }
+
+      function rect(x, y, w, h, cls, rx = 3) {
+        const r = document.createElementNS(ns, 'rect');
+        r.setAttribute('x', x);
+        r.setAttribute('y', y);
+        r.setAttribute('width', Math.max(w, 1));
+        r.setAttribute('height', Math.max(h, 1));
+        r.setAttribute('rx', rx);
+        r.setAttribute('class', cls);
+        svg.appendChild(r);
+        return r;
+      }
+
+      function line(x1, y1, x2, y2, cls = 'smallText') {
+        const l = document.createElementNS(ns, 'line');
+        l.setAttribute('x1', x1);
+        l.setAttribute('y1', y1);
+        l.setAttribute('x2', x2);
+        l.setAttribute('y2', y2);
+        l.setAttribute('stroke', '#94a3b8');
+        l.setAttribute('stroke-width', '1');
+        svg.appendChild(l);
+        return l;
+      }
+
+      function text(x, y, value, cls = 'labelText', anchor = 'middle') {
+        const t = document.createElementNS(ns, 'text');
+        t.setAttribute('x', x);
+        t.setAttribute('y', y);
+        t.setAttribute('text-anchor', anchor);
+        t.setAttribute('class', cls);
+        t.textContent = value;
+        svg.appendChild(t);
+        return t;
+      }
+
+      rect(pad, pad, slabW, slabH, 'edge', 6);
+
+      let x = pad;
+      const bw = Math.max(vigaM * escala, 8);
+      const ew = Math.max(isoporM * escala, 14);
+      const pieceHReal = isoporComprimento;
+      const pieceH = Math.max(pieceHReal * escala, 22);
+      const isoporPorEspaco = Math.ceil(tamanhoViga / isoporComprimento);
+
+      for (let i = 0; i < qtdVigas; i++) {
+        desenharVigaTexturizada(x, pad, bw, slabH);
+        x += bw;
+
+        if (i < espacosIsopor) {
+          let y = pad;
+          for (let j = 0; j < isoporPorEspaco; j++) {
+            const remaining = slabH - (y - pad);
+            const h = Math.min(pieceH, remaining);
+            if (h <= 0) break;
+            desenharIsoporTexturizado(x, y, ew, h);
+
+            const realLen = Math.min(isoporComprimento, Math.max(tamanhoViga - j * isoporComprimento, 0));
+            if (ew > 24 && h > 24) {
+              text(x + ew / 2, y + h / 2 + 4, `${fmt(realLen, realLen === 1 ? 0 : 2)}m`, 'smallText');
+            }
+            y += h;
+          }
+          if (ew > 28 && slabH > 40) text(x + ew / 2, pad - 10, `${fmt(isoporM)}m`, 'smallText');
+          x += ew;
+        }
+      }
+
+      text(pad + slabW / 2, pad + slabH + 24, `${fmt(totalUsado)} m ocupados na largura`, 'labelText');
+      text(16, pad + slabH / 2, `${fmt(tamanhoViga)} m`, 'labelText', 'start').setAttribute('transform', `rotate(-90 16 ${pad + slabH / 2})`);
+      text(pad + slabW / 2, svgH - 18, `Cada peça com textura representa 1 isopor de ${fmt(isoporComprimento)} m x ${fmt(isoporM)} m.`, 'smallText');
+
+      visual.appendChild(svg);
+    }
+
+    calcular();
+  </script>
+</body>
+</html>
