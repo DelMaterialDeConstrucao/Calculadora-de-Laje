@@ -294,6 +294,66 @@
       return valor.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
     }
 
+    function arredondarMedida(valor) {
+      return Math.round((valor + Number.EPSILON) * 1000) / 1000;
+    }
+
+    function gerarPlanoIsopor(espacosIsopor, tamanhoViga, isoporComprimento) {
+      const inteiroPorEspaco = Math.floor(tamanhoViga / isoporComprimento);
+      const sobraPorEspaco = arredondarMedida(tamanhoViga - (inteiroPorEspaco * isoporComprimento));
+
+      const inteirosUsados = espacosIsopor * inteiroPorEspaco;
+      const cortesQuantidade = sobraPorEspaco > 0.001 ? espacosIsopor : 0;
+
+      let isoporesParaCorte = 0;
+      let cortesPorIsopor = 0;
+      let sobraCorteM = 0;
+
+      if (cortesQuantidade > 0) {
+        cortesPorIsopor = Math.max(1, Math.floor(isoporComprimento / sobraPorEspaco));
+        isoporesParaCorte = Math.ceil(cortesQuantidade / cortesPorIsopor);
+        sobraCorteM = arredondarMedida((isoporesParaCorte * isoporComprimento) - (cortesQuantidade * sobraPorEspaco));
+      }
+
+      const totalComprar = inteirosUsados + isoporesParaCorte;
+
+      const composicaoEspaco = [];
+      if (inteiroPorEspaco > 0) {
+        composicaoEspaco.push(`${inteiroPorEspaco} peça${inteiroPorEspaco > 1 ? 's' : ''} de ${fmt(isoporComprimento)} m`);
+      }
+      if (cortesQuantidade > 0) {
+        composicaoEspaco.push(`1 corte de ${fmt(sobraPorEspaco)} m`);
+      }
+
+      const linhas = [];
+      linhas.push(`<strong>Por espaço entre vigas:</strong> ${composicaoEspaco.join(' + ') || 'sem isopor'}`);
+      if (inteirosUsados > 0) {
+        linhas.push(`<strong>Peças inteiras usadas:</strong> ${inteirosUsados} peça${inteirosUsados > 1 ? 's' : ''} de ${fmt(isoporComprimento)} m`);
+      }
+      if (cortesQuantidade > 0) {
+        linhas.push(`<strong>Cortes necessários:</strong> ${cortesQuantidade} corte${cortesQuantidade > 1 ? 's' : ''} de ${fmt(sobraPorEspaco)} m`);
+        linhas.push(`<strong>Para os cortes:</strong> comprar ${isoporesParaCorte} isopor${isoporesParaCorte > 1 ? 'es' : ''} inteiro${isoporesParaCorte > 1 ? 's' : ''} e cortar até ${cortesPorIsopor} pedaço${cortesPorIsopor > 1 ? 's' : ''} por peça`);
+        if (sobraCorteM > 0.001) {
+          linhas.push(`<strong>Sobra estimada dos cortes:</strong> ${fmt(sobraCorteM)} m linear de isopor`);
+        }
+      } else {
+        linhas.push(`<strong>Cortes necessários:</strong> nenhum corte no comprimento`);
+      }
+
+      return {
+        inteiroPorEspaco,
+        sobraPorEspaco,
+        inteirosUsados,
+        cortesQuantidade,
+        cortesPorIsopor,
+        isoporesParaCorte,
+        sobraCorteM,
+        totalComprar,
+        html: linhas.join('<br>')
+      };
+    }
+
+
     function calcular() {
       const largura = n('largura');
       const comprimento = n('comprimento');
@@ -320,7 +380,8 @@
       const qtdVigas = Math.ceil(vigasBruto);
       const espacosIsopor = Math.max(qtdVigas - 1, 0);
       const isoporPorEspaco = Math.ceil(tamanhoViga / isoporComprimento);
-      const qtdIsopor = espacosIsopor * isoporPorEspaco;
+      const planoIsopor = gerarPlanoIsopor(espacosIsopor, tamanhoViga, isoporComprimento);
+      const qtdIsopor = planoIsopor.totalComprar;
 
       document.getElementById('qtdVigas').textContent = qtdVigas;
       document.getElementById('txtVigas').textContent = `vigas de ${fmt(tamanhoViga)} m`;
@@ -332,8 +393,11 @@
         <strong>Módulo:</strong> ${fmt(isoporCm / 100)} m de isopor + ${fmt(vigaCm / 100)} m de viga = <strong>${fmt(modulo)} m</strong><br>
         <strong>Vigas:</strong> ${fmt(medidaTransversal)} ÷ ${fmt(modulo)} = ${fmt(vigasBruto)} → <strong>${qtdVigas}</strong><br>
         <strong>Espaços de isopor:</strong> ${qtdVigas} vigas - 1 = <strong>${espacosIsopor}</strong><br>
-        <strong>Isopor por espaço:</strong> ${fmt(tamanhoViga)} ÷ ${fmt(isoporComprimento)} = ${fmt(tamanhoViga / isoporComprimento)} → <strong>${isoporPorEspaco}</strong><br>
-        <strong>Total de isopor:</strong> ${espacosIsopor} x ${isoporPorEspaco} = <strong>${qtdIsopor}</strong>
+        <strong>Isopor por espaço:</strong> ${fmt(tamanhoViga)} ÷ ${fmt(isoporComprimento)} = ${fmt(tamanhoViga / isoporComprimento)} → precisa cobrir <strong>${isoporPorEspaco}</strong> trecho${isoporPorEspaco > 1 ? 's' : ''} por espaço<br>
+        <strong>Total linear de isopor:</strong> ${espacosIsopor} espaços x ${fmt(tamanhoViga)} m = <strong>${fmt(espacosIsopor * tamanhoViga)} m</strong><br>
+        <strong>Total para comprar:</strong> ${fmt(espacosIsopor * tamanhoViga)} ÷ ${fmt(isoporComprimento)} = ${fmt((espacosIsopor * tamanhoViga) / isoporComprimento)} → <strong>${qtdIsopor} isopor${qtdIsopor > 1 ? 'es' : ''}</strong><br><br>
+        <strong>Lista de cortes:</strong><br>
+        ${planoIsopor.html}
       `;
 
       desenhar(qtdVigas, espacosIsopor, medidaTransversal, tamanhoViga, isoporCm, vigaCm, isoporComprimento);
@@ -528,7 +592,7 @@
 
       text(pad + slabW / 2, pad + slabH + 24, `${fmt(totalUsado)} m ocupados na largura`, 'labelText');
       text(16, pad + slabH / 2, `${fmt(tamanhoViga)} m`, 'labelText', 'start').setAttribute('transform', `rotate(-90 16 ${pad + slabH / 2})`);
-      text(pad + slabW / 2, svgH - 18, `Cada peça com textura representa 1 isopor de ${fmt(isoporComprimento)} m x ${fmt(isoporM)} m.`, 'smallText');
+      text(pad + slabW / 2, svgH - 18, `Cada peça com textura representa uma peça inteira ou corte de isopor de ${fmt(isoporM)} m de largura.`, 'smallText');
 
       visual.appendChild(svg);
     }
